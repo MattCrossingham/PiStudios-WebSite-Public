@@ -92,3 +92,7 @@ A GSAP build of the same page is [`index.gsap.html`](index.gsap.html): GSAP 3.13
 ## License
 
 MIT, see [LICENSE](LICENSE). Photos, fonts and libraries keep their own licences: [CREDITS.md](CREDITS.md). More free templates: [8b.com/templates](https://8b.com/templates/) · [github.com/8bsite](https://github.com/8bsite).
+
+## Note on the template's lens effect
+
+The template's "lens" effect (outlined copies of the giant words drawn over the photos, and the hero photo flying across the page) is switched off in this site so no text ever sits over a photo or another word. The ghost and lens copies are still in the markup for the kit but are hidden, and the giant words sit in their own rows clear of the photos.
