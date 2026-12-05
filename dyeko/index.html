@@ -20,6 +20,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="images/favicon.png" type="image/png">
 <link rel="preload" href="fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Fonts are self-hosted (relative paths) so the site works from any folder, e.g. /dyeko/. Licences: SIL OFL 1.1, see CREDITS.md */
@@ -27,6 +28,7 @@
 @font-face { font-family: 'Host Grotesk'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/host-grotesk-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400 900; font-display: swap; src: url(fonts/schibsted-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400 900; font-display: swap; src: url(fonts/schibsted-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Fredoka Fallback'; src: local('Arial Rounded MT Bold'), local('Arial Bold'), local('Arial-BoldMT'); font-weight: 500 700; size-adjust: 96%; ascent-override: 96%; descent-override: 24%; line-gap-override: 0%; }
 @font-face { font-family: 'Fredoka'; font-style: normal; font-weight: 500 700; font-display: swap; src: url(fonts/fredoka-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 </style>
 <style data-8b-part="layers">
@@ -48,7 +50,7 @@
   --color-11: #b8e62e;
   --color-12: #8a3fe0;
   --font-1: "Schibsted Grotesk", "Schibsted Grotesk Fallback", Arial, sans-serif;
-  --font-3: "Fredoka", "Baloo 2", "Arial Rounded MT Bold", Arial, sans-serif;
+  --font-3: "Fredoka", "Fredoka Fallback", "Arial Rounded MT Bold", Arial, sans-serif;
   --grad: linear-gradient(100deg, #8a3fe0 0%, #ff3fa8 52%, #22d6c9 100%);
   --font-2: "Host Grotesk", "Host Grotesk Fallback", Arial, sans-serif;
   --radius-1: 14px;
@@ -600,18 +602,122 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 .wm { font-family: var(--font-3); font-weight: 700; text-transform: none; letter-spacing: -.02em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; display: block; width: fit-content; margin-inline: auto; padding-bottom: .24em; }
 #opening .about__track { font-family: var(--font-3); font-weight: 700; text-transform: none; letter-spacing: -.02em; font-size: calc(96vw / (var(--len) * .52)); line-height: 1; }
 #opening .about__track.wm { color: transparent; }
-#footer .ft__mark.wm { font-size: calc((100vw - var(--space-1) * 2) / (var(--len) * .52)); line-height: 1; margin-top: 18px; margin-bottom: 0; }
+#footer .ft__mark.wm { font-size: calc((100vw - var(--space-1) * 2) / (var(--len) * .49)); line-height: 1; margin-top: 18px; margin-bottom: 0; }
 #nav .nav__logo img { display: block; height: 30px; width: auto; }
-#nav .nav__logo { gap: 0; }
+#nav .nav__logo { gap: 0; padding-block: 8px; }
 #opening .hero__thumb img { object-fit: cover; }
 #footer .ft__age { display: flex; gap: 10px; align-items: center; color: var(--color-1); cursor: pointer; }
-#footer .ft__age input { width: 18px; height: 18px; accent-color: #ff3fa8; flex: none; }
+#footer .ft__age input { width: 20px; height: 20px; accent-color: #ff3fa8; flex: none; }
 #footer .ft__note { color: var(--color-7); }
 #footer .ft__cols .ft__plain { font-size: 14px; color: var(--color-7); }
-#collections .col__meta .m-text-8 { white-space: normal; text-align: right; }
+
+/* ---- QA pass: anchors sit below the fixed nav ---- */
+section[id], footer[id] { scroll-margin-top: 24px; }
+#arrivals { scroll-margin-top: 72px; }
+
+/* ---- QA pass: hero. Wide screens keep the lens layout; kicker, intro and aside are kept clear of the photo panel. ---- */
+@media (min-width: 761px) and (min-aspect-ratio: 5/4) {
+  #opening .hero__kicker { left: var(--space-1); max-width: max(120px, calc(var(--pl) - var(--space-1) - 28px)); text-wrap: balance; }
+  #opening .hero__aside { width: max(170px, min(300px, calc(50cqw - var(--pw) / 2 - var(--space-1) * 2))); }
+  #opening .hero__intro { max-width: max(130px, min(200px, calc(var(--pl) - var(--space-1) - 24px))); }
+  #opening .hero__corner--l { max-width: max(130px, calc(var(--pl) - var(--space-1) - 24px)); }
+  #opening .hero__corner--r { max-width: max(130px, calc(50cqw - var(--pw) / 2 - var(--space-1) - 24px)); }
+}
+/* Portrait tablets (e.g. 768x1024): use the stacked phone layout for the first screen so nothing sits under the photo panel. */
+@media (min-width: 761px) and (max-aspect-ratio: 5/4) {
+  #opening .hero { padding-top: 64px; }
+  #opening .hero__stage { --ph: 46cqh; --pt: 26cqh; }
+  #opening .hero__grid i:nth-child(2), #opening .hero__grid i:nth-child(4) { display: none; }
+  #opening .hero__grid i:nth-child(1) { top: 18cqh; }
+  #opening .hero__grid i:nth-child(3) { top: 72cqh; }
+  #opening .hero__intro { top: 3cqh; grid-template-columns: 56px 1fr; align-items: center; max-width: none; right: var(--space-1); }
+  #opening .hero__thumb { width: 56px; height: 56px; }
+  #opening .hero__intro .m-text-4 { font-size: 12px; }
+  #opening .hero__type { bottom: 30cqh; }
+  #opening .hero__stage { --title: calc(92cqw / (6 * .78)); }
+  #opening .hero__line { font-size: min(calc(92cqw / (var(--len) * .78)), 16cqh); }
+  #opening .hero__line[data-line="2"] { font-size: min(calc(92cqw / (var(--len) * .74)), 16cqh); }
+  #opening .hero__kicker { left: var(--space-1); bottom: calc(30cqh - 40px); }
+  #opening .hero__aside { top: auto; bottom: 7cqh; left: var(--space-1); right: var(--space-1); width: auto; grid-template-columns: 1fr auto; align-items: end; gap: 14px; }
+  #opening .hero__corner { display: none; }
+}
+#opening .hero__kicker, #opening .hero__corner { text-wrap: balance; }
+
+/* ---- QA pass: collections ---- */
+#collections .col__head { grid-template-columns: auto minmax(0, 860px); justify-content: space-between; }
+#collections .col__cap { white-space: nowrap; }
+#collections .col__looks { margin-top: 1.4vw; }
+#collections .col__meta { flex-direction: column; gap: 2px; align-items: flex-start; }
+#collections .col__meta .m-text-8 { white-space: normal; text-align: left; }
+#collections .col__add { margin-top: 2px; }
 @media (max-width: 760px) {
-  #collections .col__meta .m-text-8 { text-align: left; }
-  #nav .nav__logo img { height: 26px; }
+  #collections .col__head { grid-template-columns: 1fr; justify-content: stretch; }
+  #collections .col__cap { white-space: normal; }
+  #collections .col__looks { margin-top: 3vw; }
+}
+
+/* ---- QA pass: index. Single column up to 900px; first row nudged left so it clears the tilted preview. ---- */
+#index .idx__row:nth-child(4n+1) { padding-left: 18%; }
+#index .idx__rows { gap: 0; }
+@media (min-width: 901px) and (max-width: 1180px) {
+  #index .idx__row:nth-child(4n+1) { padding-left: 8%; }
+  #index .idx__row:nth-child(4n+3) { padding-left: 10%; }
+}
+@media (max-width: 900px) {
+  #index { grid-template-columns: 1fr; padding-block: 90px 100px; }
+  #index .idx__side { grid-auto-flow: column; justify-content: space-between; align-items: center; padding-top: 0; }
+  #index .idx__row:nth-child(n) { padding-left: 0; }
+  #index .idx__link { font-size: min(9vw, 72px); padding-block: 6px; }
+  #index .idx__preview { right: 0; top: 0; width: min(29vw, 240px); }
+}
+
+/* ---- QA pass: contact + footer ---- */
+#contact .ct__store { grid-template-columns: minmax(0, 1fr) minmax(0, 280px); }
+#contact .ct__addr { text-wrap: pretty; }
+@media (max-width: 760px) {
+  #contact .ct__store { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  #footer .ft__row { grid-template-columns: 1fr; gap: 20px; align-items: stretch; }
+  #footer .ft__row .m-btn-2 { width: 100%; }
+}
+
+/* ---- QA pass: tablets (761-900px) use the stacked layouts; contact rows stack up to 1200px so city names never meet the address text ---- */
+@media (max-width: 1200px) {
+  #contact .ct__store { grid-template-columns: 1fr; }
+  #contact .ct__addr, #contact .ct__store .m-link { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 900px) {
+  #studio { grid-template-columns: 1fr; padding-block: 90px; }
+  #studio .studio__photo { max-width: 640px; }
+  #studio .studio__fact { grid-template-columns: 150px 1fr; }
+  #contact { grid-template-columns: 1fr; padding-block: 90px 100px; }
+  #contact .ct__city { font-size: min(11vw, 84px); }
+  #faq { grid-template-columns: 1fr; padding-block: 84px; }
+  #footer .ft__top { grid-template-columns: 1fr; gap: 48px; padding-bottom: 48px; }
+}
+@media (max-width: 760px) {
+  #studio .studio__fact { grid-template-columns: 1fr; gap: 6px; }
+}
+@media (max-width: 420px) {
+  #index .idx__link { font-size: 8.4vw; }
+}
+
+/* ---- QA pass: touch targets and small-screen type ---- */
+@media (max-width: 760px) {
+  .m-icon { width: 44px; height: 44px; }
+  .m-btn-2 { min-height: 44px; }
+  .m-link { display: inline-flex; align-items: center; min-height: 44px; }
+  #nav .nav__logo { min-height: 44px; display: inline-flex; align-items: center; padding-block: 0; }
+  #footer .ft__age { min-height: 44px; }
+  #footer .ft__age input { width: 22px; height: 22px; }
+  .faq__item summary { min-height: 44px; }
+  #nav .nav__tools { gap: 6px; }
+  .m-link { min-width: 44px; }
+  #footer .ft__legal a[data-8b-credit] { display: inline-block; padding: 14px 6px; margin: -14px -6px; }
+  #nav .nav__sheet .m-link-2 { font-size: min(11.5vw, 56px); white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
+  #index .idx__link { min-height: 44px; display: inline-flex; align-items: center; }
+  #footer .ft__legal a[data-8b-credit] { min-width: 44px; text-align: center; padding-inline: 8px; margin-inline: -8px; }
 }
 }
 </style>
