@@ -475,6 +475,27 @@ textarea.m-field__input { resize: vertical; min-height: 92px; }
 @keyframes motion-rule-scale { 0% { scale: 0 1; } 100% { scale: 1; } }
 }
 </style>
+<style data-8b-part="dyeko-clear">
+/* No-overlap pass (unlayered so it wins over the scene layer): the hero photo no longer flies across the page over the about copy.
+   It scrolls away with the hero, and the about section shows its own two stacked photos. Nothing travels over text. */
+[data-8b-live] #opening .hero__panel { translate: none; rotate: none; scale: none; will-change: auto; }
+[data-8b-live] #opening .hero__shade { animation: none; opacity: 0; }
+/* Coming 2027: the giant title now sits under the photo instead of over it (no scrim, no outline). */
+#arrivals .arr__photo::after { display: none; }
+#arrivals .arr__title { position: relative; left: auto; right: auto; bottom: auto; margin: clamp(14px, 2vw, 28px) var(--space-1) 0; padding-bottom: .1em; line-height: .95; text-align: center; color: var(--color-2); -webkit-text-stroke: 0; }
+[data-8b-live] #arrivals .arr__title { animation-name: arrivals-h2-arr-title-translate; }
+/* The big hero lines now slide apart by less, so neither word is ever pushed off the screen. */
+@keyframes opening-line-1 { from { translate: 0 0; } to { translate: -22% 0; } }
+@keyframes opening-line-2 { from { translate: 0 0; } to { translate: 22% 0; } }
+/* A little more air under the giant COLOUR word, so the rotated look cards never touch it while they deal in. */
+#collections .col__looks { margin-top: clamp(28px, 5vw, 96px); }
+@media (max-width: 760px) { #collections .col__looks { margin-top: 9vw; } }
+/* Contact rows: the city name is sized to the room left beside the address, so it can never run into it. */
+@media (min-width: 1201px) {
+  #contact .ct__stores { container-type: inline-size; }
+  #contact .ct__city { font-size: min(104px, 7vw, calc((100cqw - 280px - 40px) / (9 * .7))); }
+}
+</style>
 <style data-8b-part="scene:opening">
 @property --opening-u { syntax: "<number>"; inherits: true; initial-value: 0; }
 @property --opening-f { syntax: "<number>"; inherits: true; initial-value: 0; }
@@ -720,6 +741,26 @@ section[id], footer[id] { scroll-margin-top: 24px; }
   #footer .ft__legal a[data-8b-credit] { min-width: 44px; text-align: center; padding-inline: 8px; margin-inline: -8px; }
 }
 }
+
+/* ---- No-overlap pass: the template's lens effect (outlined copy of the big words over the photos) is switched off.
+   The ghost and lens copies are kept in the markup for the kit but hidden; the big words now sit clear of every photo. ---- */
+#opening .hero__ghost, #opening .about__lens { display: none; }
+@media (min-width: 761px) and (min-aspect-ratio: 5/4) {
+  #opening .hero__stage { --title: min(17cqh, calc(80cqw / (6 * .64))); --ph: max(180px, calc(100cqh - 11cqh - var(--title) * 1.72 - 30px)); --pt: 3cqh; }
+  #opening .hero__grid i:nth-child(3) { display: none; }
+  #opening .hero__line, #opening .hero__line[data-line="2"] { font-size: min(17cqh, calc(80cqw / (var(--len) * .64))); }
+  #opening .hero__type { bottom: 8cqh; }
+}
+@media (max-width: 760px), (min-width: 761px) and (max-aspect-ratio: 5/4) {
+  #opening .hero__stage { --title: min(calc(92cqw / (6 * .78)), 16cqh); --pt: calc(21cqh + var(--title) * 1.72 + 36px); --ph: max(150px, calc(100cqh - var(--pt) - 7cqh - 130px - 14px)); }
+  #opening .hero__type { top: 21cqh; bottom: auto; }
+  #opening .hero__kicker { top: calc(21cqh + var(--title) * 1.72 + 6px); bottom: auto; left: var(--space-1); max-width: none; }
+  #opening .hero__grid i:nth-child(3) { display: none; }
+}
+#opening .about__middle { display: flex; flex-direction: column; align-items: stretch; gap: clamp(20px, 3vw, 44px); min-height: 0; margin-top: clamp(28px, 5vw, 72px); }
+#opening .about__stage { --sw: min(300px, 36vw); position: relative; height: calc(var(--sw) * 1.25 + 80px); }
+#opening .about__stack { width: var(--sw); }
+@media (max-width: 760px) { #opening .about__stage { --sw: 44vw; } #opening .about__middle { min-height: 0; } }
 </style>
 </head>
 <body>
@@ -788,9 +829,11 @@ section[id], footer[id] { scroll-margin-top: 24px; }
     <h2 class="about__statement m-text-3" data-8b-split="words">DYEKO is a Melbourne brand making oversized tees that change colour with body heat. Press your hand on one and it leaves a glowing print.</h2>
     <div class="about__middle">
       <div class="about__row" aria-hidden="true"><span class="about__track m-text-2 wm" style="--len:13">dyeko. dyeko.</span><span class="about__lens"><span class="about__track m-text-2" style="--len:13">dyeko. dyeko.</span></span></div>
+      <div class="about__stage">
       <div class="about__stack">
         <figure class="about__card about__card--back m-photo"><img src="images/a-clean.jpg" alt="A black oversized T-shirt with a red handprint and red glow around the collar and sleeves" width="864" height="1152" loading="lazy"></figure>
         <figure class="about__card about__card--front m-photo"><img src="images/b-clean.jpg" alt="A black oversized T-shirt with a hot pink handprint and pink glow around the collar and sleeves" width="864" height="1152" loading="lazy"></figure>
+      </div>
       </div>
     </div>
     <p class="about__note m-text-5">DYEKO is a Pi Studios brand, based in Melbourne, Australia. The first drop is a limited run launching in 2027, and the waitlist is the way to hear when it lands.</p>
