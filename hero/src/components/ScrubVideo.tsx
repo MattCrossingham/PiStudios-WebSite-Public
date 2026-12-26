@@ -10,10 +10,12 @@ export default function ScrubVideo({
   src,
   playing,
   muted = true,
+  poster,
 }: {
   src: string
   playing: boolean
   muted?: boolean
+  poster?: string
 }) {
   const videoRef = useRef<HTMLVideoElement>(null)
 
@@ -99,6 +101,7 @@ export default function ScrubVideo({
       ref={videoRef}
       className="scrub-video"
       src={src}
+      poster={poster}
       muted={muted}
       playsInline
       preload="auto"
