@@ -21,5 +21,6 @@ cd hero && npm install && npm run dev
 
 cd hero && npm run build
 cp dist-hero/index.html index.html
+cp dist-hero/labs.html labs.html
 cp dist-hero/assets/* assets/
-# also copy public media: hero.mp4 labs.mp4 logo.png
+# also copy public media: hero.mp4 labs.mp4 logo.png hero-poster.jpg
